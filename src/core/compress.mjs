@@ -9,15 +9,19 @@ const SUPPORTED = [".png", ".jpg", ".jpeg"];
  * @returns {{ buffer: Buffer, format: string }}
  */
 export async function compress(buffer, options = {}) {
-  const format = options.format ?? "webp";
-  const quality = Number(options.quality ?? 82);
-  const maxWidth = Number(options.width ?? 1920);
+  const format   = options.format   ?? "webp";
+  const quality  = Number(options.quality  ?? 82);
+  const maxWidth = Number(options.width    ?? 1920);
+  const lossless = options.lossless === true || options.lossless === "true";
 
   if (!["webp", "avif"].includes(format)) throw new Error(`Formato inválido: ${format}`);
 
+  // lossless ignora quality — preserva qualidade original sem artefatos
+  const formatOpts = lossless ? { lossless: true } : { quality };
+
   const out = await sharp(buffer)
     .resize({ width: maxWidth, withoutEnlargement: true })
-    [format]({ quality })
+    [format](formatOpts)
     .toBuffer();
 
   return { buffer: out, format };
