@@ -95,7 +95,7 @@ Lists all images with size, dimensions, and estimated WebP savings. Warns on fil
 
 - **[sharp](https://sharp.pixelplumbing.com/)** — image processing
 - **[pdf-lib](https://pdf-lib.js.org/)** — PDF manipulation
-- **[pdfjs-dist](https://github.com/mozilla/pdf.js)** + **[@napi-rs/canvas](https://github.com/Brooooooklyn/canvas)** — PDF rendering to image (no native binaries required)
+- **[pdfjs-dist](https://github.com/mozilla/pdf.js)** + **[@napi-rs/canvas](https://github.com/Brooooooklyn/canvas)** — PDF rendering to image (ships prebuilt native bindings, no system packages like poppler/imagemagick needed)
 - **Express** + **Multer** — web server
 - **JSZip** — ZIP output for multi-file results
 
@@ -111,3 +111,7 @@ public/
 index.mjs   # CLI entry point
 server.mjs  # Web entry point
 ```
+
+## License
+
+[MIT](./LICENSE)
