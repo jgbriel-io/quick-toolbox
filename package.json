@@ -10,7 +10,8 @@
     "start": "node server.mjs",
     "compress": "node index.mjs compress",
     "blur": "node index.mjs blur",
-    "report": "node index.mjs report"
+    "report": "node index.mjs report",
+    "test": "node --test"
   },
   "dependencies": {
     "@napi-rs/canvas": "^0.1.79",

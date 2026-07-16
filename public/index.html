@@ -4,9 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Image & PDF Toolset</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -40,7 +37,7 @@
     }
 
     body {
-      font-family: 'Inter', system-ui, sans-serif;
+      font-family: system-ui, sans-serif;
       background: var(--bg);
       color: var(--text);
       height: 100vh;
@@ -336,10 +333,10 @@
 
   <!-- Topbar -->
   <header class="topbar">
-    <div class="topbar-logo">
+    <h1 class="topbar-logo">
       <div class="topbar-logo-icon">⬡</div>
       Image & PDF Toolset
-    </div>
+    </h1>
     <span class="topbar-badge">Local</span>
     <div class="topbar-spacer"></div>
     <a class="topbar-link" href="https://jgbriel.dev/" target="_blank" rel="noopener">jgbriel.dev</a>
@@ -375,7 +372,7 @@
 
       <!-- Page header -->
       <div class="page-header">
-        <div class="page-title" id="pageTitle">Compress</div>
+        <h2 class="page-title" id="pageTitle">Compress</h2>
         <div class="page-desc" id="pageDesc"></div>
       </div>
 
@@ -510,34 +507,105 @@
 
 
   <script>
+    // pdf: aceita input PDF (accept type). pdfOutput: resultado é PDF/estilo PDF (botão + result).
+    // fields: campos extras enviados no submit — { id do elemento, name do multipart field }.
     const OP_META = {
-      compress:         { desc: "Convert PNG/JPG to WebP or AVIF. Reduces file size by up to 85% with minimal quality loss.", hint: "Up to 5 images — PNG, JPG, WebP, AVIF", multi: true, max: 5, pdf: false },
-      resize:           { desc: "Resize images to specific dimensions. Choose how they fit: crop, letterbox, stretch, or scale within bounds.", hint: "Up to 5 images — PNG, JPG, WebP, AVIF", multi: true, max: 5, pdf: false },
-      rotate:           { desc: "Rotate images by 90°, 180° or 270°. Or auto-correct based on EXIF orientation data.", hint: "Up to 5 images — PNG, JPG, WebP, AVIF", multi: true, max: 5, pdf: false },
-      grayscale:        { desc: "Convert color images to black & white.", hint: "Up to 5 images — PNG, JPG, WebP, AVIF", multi: true, max: 5, pdf: false },
-      watermark:        { desc: "Overlay text on images with configurable position and opacity.", hint: "Up to 5 images — PNG, JPG, WebP, AVIF", multi: true, max: 5, pdf: false },
-      "strip-metadata": { desc: "Remove all EXIF metadata — GPS location, camera model, timestamps.", hint: "Up to 5 images — PNG, JPG, WebP, AVIF", multi: true, max: 5, pdf: false },
-      blur:             { desc: "Generate a tiny base64 blur placeholder for use with next/image. Returns a JSON with the data URL.", hint: "PNG, JPG, WebP, AVIF", multi: false, max: 1, pdf: false },
-      report:           { desc: "Analyze an image: file size, dimensions, format, and estimated savings if converted to WebP.", hint: "PNG, JPG, WebP, AVIF", multi: false, max: 1, pdf: false },
-      "pdf-merge":      { desc: "Combine multiple PDF files into a single document, in the order they are uploaded.", hint: "Up to 20 PDF files", multi: true, max: 20, pdf: true },
-      "pdf-split":      { desc: "Split a PDF into individual pages. Returns a ZIP archive with one PDF per page.", hint: "PDF file", multi: false, max: 1, pdf: true },
-      "pdf-extract":    { desc: "Extract specific pages from a PDF into a new document.", hint: "PDF file", multi: false, max: 1, pdf: true },
-      "img-to-pdf":     { desc: "Convert one or more images into a PDF document. Each image becomes a page.", hint: "Up to 20 images — PNG, JPG, WebP, AVIF", multi: true, max: 20, pdf: false },
-      "pdf-to-img":     { desc: "Render PDF pages as PNG images. Returns a ZIP archive.", hint: "PDF file", multi: false, max: 1, pdf: true },
+      compress: {
+        title: "Compress", label: "images", pdf: false, pdfOutput: false,
+        desc: "Convert PNG/JPG to WebP or AVIF. Reduces file size by up to 85% with minimal quality loss.",
+        hint: "Up to 5 images — PNG, JPG, WebP, AVIF", multi: true, max: 5,
+        fields: [
+          { id: "format", name: "format" },
+          { id: "quality", name: "quality" },
+          { id: "compressWidth", name: "width" },
+          { id: "lossless", name: "lossless" },
+        ],
+      },
+      resize: {
+        title: "Resize", label: "images", pdf: false, pdfOutput: false,
+        desc: "Resize images to specific dimensions. Choose how they fit: crop, letterbox, stretch, or scale within bounds.",
+        hint: "Up to 5 images — PNG, JPG, WebP, AVIF", multi: true, max: 5,
+        fields: [
+          { id: "resizeWidth", name: "width" },
+          { id: "resizeHeight", name: "height" },
+          { id: "resizeFit", name: "fit" },
+        ],
+      },
+      rotate: {
+        title: "Rotate", label: "images", pdf: false, pdfOutput: false,
+        desc: "Rotate images by 90°, 180° or 270°. Or auto-correct based on EXIF orientation data.",
+        hint: "Up to 5 images — PNG, JPG, WebP, AVIF", multi: true, max: 5,
+        fields: [
+          { id: "rotateAngle", name: "angle" },
+          { id: "rotateAuto", name: "auto" },
+        ],
+      },
+      grayscale: {
+        title: "Grayscale", label: "images", pdf: false, pdfOutput: false,
+        desc: "Convert color images to black & white.",
+        hint: "Up to 5 images — PNG, JPG, WebP, AVIF", multi: true, max: 5,
+      },
+      watermark: {
+        title: "Watermark", label: "images", pdf: false, pdfOutput: false,
+        desc: "Overlay text on images with configurable position and opacity.",
+        hint: "Up to 5 images — PNG, JPG, WebP, AVIF", multi: true, max: 5,
+        fields: [
+          { id: "wmText", name: "text" },
+          { id: "wmPosition", name: "position" },
+          { id: "wmOpacity", name: "opacity" },
+        ],
+      },
+      "strip-metadata": {
+        title: "Strip EXIF", label: "images", pdf: false, pdfOutput: false,
+        desc: "Remove all EXIF metadata — GPS location, camera model, timestamps.",
+        hint: "Up to 5 images — PNG, JPG, WebP, AVIF", multi: true, max: 5,
+      },
+      blur: {
+        title: "Blur", label: "images", pdf: false, pdfOutput: false,
+        desc: "Generate a tiny base64 blur placeholder for use with next/image. Returns a JSON with the data URL.",
+        hint: "PNG, JPG, WebP, AVIF", multi: false, max: 1,
+      },
+      report: {
+        title: "Report", label: "images", pdf: false, pdfOutput: false,
+        desc: "Analyze an image: file size, dimensions, format, and estimated savings if converted to WebP.",
+        hint: "PNG, JPG, WebP, AVIF", multi: false, max: 1,
+      },
+      "pdf-merge": {
+        title: "Merge PDFs", label: "PDF", pdf: true, pdfOutput: true,
+        desc: "Combine multiple PDF files into a single document, in the order they are uploaded.",
+        hint: "Up to 20 PDF files", multi: true, max: 20,
+      },
+      "pdf-split": {
+        title: "Split PDF", label: "PDF", pdf: true, pdfOutput: true,
+        desc: "Split a PDF into individual pages. Returns a ZIP archive with one PDF per page.",
+        hint: "PDF file", multi: false, max: 1,
+      },
+      "pdf-extract": {
+        title: "Extract Pages", label: "PDF", pdf: true, pdfOutput: true,
+        desc: "Extract specific pages from a PDF into a new document.",
+        hint: "PDF file", multi: false, max: 1,
+        fields: [{ id: "extractPages", name: "pages" }],
+      },
+      "img-to-pdf": {
+        title: "Images → PDF", label: "images", pdf: false, pdfOutput: true,
+        desc: "Convert one or more images into a PDF document. Each image becomes a page.",
+        hint: "Up to 20 images — PNG, JPG, WebP, AVIF", multi: true, max: 20,
+      },
+      "pdf-to-img": {
+        title: "PDF → Images", label: "PDF", pdf: true, pdfOutput: true,
+        desc: "Render PDF pages as PNG images. Returns a ZIP archive.",
+        hint: "PDF file", multi: false, max: 1,
+        fields: [
+          { id: "pdfToImgPages", name: "pages" },
+          { id: "pdfToImgScale", name: "scale" },
+        ],
+      },
     };
-
-    const OP_LABELS = {
-      compress: "Compress", resize: "Resize", rotate: "Rotate", grayscale: "Grayscale",
-      watermark: "Watermark", "strip-metadata": "Strip EXIF", blur: "Blur", report: "Report",
-      "pdf-merge": "Merge PDFs", "pdf-split": "Split PDF", "pdf-extract": "Extract Pages",
-      "img-to-pdf": "Images → PDF", "pdf-to-img": "PDF → Images",
-    };
-
-    const PDF_OPS = ["pdf-merge", "pdf-split", "pdf-extract", "pdf-to-img"];
 
     let files = [], op = "compress";
 
     const dropZone   = document.getElementById("dropZone");
+    const dropMain   = dropZone.querySelector(".drop-main");
     const fileInput  = document.getElementById("fileInput");
     const submitBtn  = document.getElementById("submitBtn");
     const result     = document.getElementById("result");
@@ -547,16 +615,22 @@
     const pageTitle  = document.getElementById("pageTitle");
     const pageDesc   = document.getElementById("pageDesc");
 
+    // capturados do markup estático — reaproveitados em vez de duplicar os literais
+    const DROP_PLACEHOLDER = dropMain.innerHTML;
+    const IDLE_BTN_HTML    = submitBtn.innerHTML;
+    const SPINNER_ICON     = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="animation:spin 0.8s linear infinite"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>`;
+
     function applyOp(newOp) {
       op = newOp;
       const meta = OP_META[op];
-      pageTitle.textContent = OP_LABELS[op];
+      pageTitle.textContent = meta.title;
       pageDesc.textContent  = meta.desc;
       dropHint.textContent  = meta.hint;
+      dropZone.setAttribute("aria-label", `Upload ${meta.label}`);
       fileInput.accept      = meta.pdf ? "application/pdf" : "image/*";
       fileInput.multiple    = meta.multi;
-      dropZone.classList.toggle("pdf", PDF_OPS.includes(op));
-      submitBtn.classList.toggle("pdf-btn", PDF_OPS.includes(op) || op === "img-to-pdf");
+      dropZone.classList.toggle("pdf", meta.pdf);
+      submitBtn.classList.toggle("pdf-btn", meta.pdfOutput);
       document.querySelectorAll(".opts-card").forEach(o => o.classList.add("hidden"));
       document.getElementById(`opts-${op}`)?.classList.remove("hidden");
       resetFiles();
@@ -585,7 +659,7 @@
       const max = OP_META[op].max;
       if (f.length > max) { alert(`Maximum ${max} file${max > 1 ? "s" : ""} allowed.`); return; }
       files = f;
-      dropZone.querySelector(".drop-main").innerHTML = f.length === 1
+      dropMain.innerHTML = f.length === 1
         ? `<strong>${f[0].name}</strong>`
         : `<strong>${f.length} files selected</strong>`;
       dropZone.classList.add("has-file");
@@ -594,7 +668,7 @@
 
     function resetFiles() {
       files = []; fileInput.value = "";
-      dropZone.querySelector(".drop-main").innerHTML = `Drag & drop or <strong>click to select</strong>`;
+      dropMain.innerHTML = DROP_PLACEHOLDER;
       dropZone.classList.remove("has-file");
       submitBtn.disabled = true;
     }
@@ -602,39 +676,19 @@
     // Submit
     submitBtn.addEventListener("click", async () => {
       if (!files.length) return;
+      const meta = OP_META[op];
       submitBtn.disabled = true;
-      submitBtn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="animation:spin 0.8s linear infinite"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg> Processing…`;
+      submitBtn.innerHTML = `${SPINNER_ICON} Processing…`;
       result.style.display = "none";
       preview.style.display = "none";
 
       const fd = new FormData();
-      if (op === "pdf-merge")       files.forEach(f => fd.append("pdfs", f));
-      else if (op === "img-to-pdf") files.forEach(f => fd.append("images", f));
-      else if (PDF_OPS.includes(op)) fd.append("pdf", files[0]);
-      else                           files.forEach(f => fd.append("images", f));
+      // pdf-merge (multi) usa "pdfs"; pdf-split/extract/pdf-to-img (single) usa "pdf"; resto usa "images"
+      if (meta.pdf && meta.multi) files.forEach(f => fd.append("pdfs", f));
+      else if (meta.pdf)          fd.append("pdf", files[0]);
+      else                        files.forEach(f => fd.append("images", f));
 
-      if (op === "compress") {
-        fd.append("format",   document.getElementById("format").value);
-        fd.append("quality",  document.getElementById("quality").value);
-        fd.append("width",    document.getElementById("compressWidth").value);
-        fd.append("lossless", document.getElementById("lossless").value);
-      } else if (op === "resize") {
-        fd.append("width",  document.getElementById("resizeWidth").value);
-        fd.append("height", document.getElementById("resizeHeight").value);
-        fd.append("fit",    document.getElementById("resizeFit").value);
-      } else if (op === "rotate") {
-        fd.append("angle", document.getElementById("rotateAngle").value);
-        fd.append("auto",  document.getElementById("rotateAuto").value);
-      } else if (op === "watermark") {
-        fd.append("text",     document.getElementById("wmText").value);
-        fd.append("position", document.getElementById("wmPosition").value);
-        fd.append("opacity",  document.getElementById("wmOpacity").value);
-      } else if (op === "pdf-extract") {
-        fd.append("pages", document.getElementById("extractPages").value);
-      } else if (op === "pdf-to-img") {
-        fd.append("pages", document.getElementById("pdfToImgPages").value);
-        fd.append("scale", document.getElementById("pdfToImgScale").value);
-      }
+      meta.fields?.forEach(({ id, name }) => fd.append(name, document.getElementById(id).value));
 
       try {
         const res = await fetch(`/${op}`, { method: "POST", body: fd });
@@ -642,7 +696,6 @@
         if (!res.ok) { const j = await res.json().catch(() => ({ error: "Server error" })); throw new Error(j.error); }
         const blob = await res.blob();
         const url  = URL.createObjectURL(blob);
-        const isPdfResult = PDF_OPS.includes(op) || op === "img-to-pdf";
 
         if (ct.startsWith("image/")) {
           const ext  = ct.split("/")[1];
@@ -654,7 +707,7 @@
           resultInner.className = "result-inner success pdf";
           resultInner.innerHTML = `✓ Done — <a href="${url}" download="result.pdf">Download PDF</a>`;
         } else if (ct === "application/zip") {
-          resultInner.className = "result-inner success" + (isPdfResult ? " pdf" : "");
+          resultInner.className = "result-inner success" + (meta.pdfOutput ? " pdf" : "");
           resultInner.innerHTML = `✓ Done — <a href="${url}" download="result.zip">Download ZIP</a>`;
         } else {
           const json = JSON.parse(await blob.text());
@@ -675,7 +728,7 @@
 
       result.style.display = "block";
       submitBtn.disabled = false;
-      submitBtn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> Process`;
+      submitBtn.innerHTML = IDLE_BTN_HTML;
     });
 
     applyOp("compress");

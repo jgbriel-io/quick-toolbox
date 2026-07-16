@@ -66,8 +66,8 @@ async function handleImages(req, res, fn, zipName) {
 
 router.post("/compress", upload.array("images", 5), async (req, res) => {
   try {
-    const { format = "webp", quality = "82", width = "1920", lossless = "false" } = req.body;
-    await handleImages(req, res, (buf) => compress(buf, { format, quality, width, lossless }), "compressed");
+    const { format = "webp", quality = "82", width = "1920", lossless } = req.body;
+    await handleImages(req, res, (buf) => compress(buf, { format, quality, width, lossless: lossless === "true" }), "compressed");
   } catch (e) { res.status(400).json({ error: e.message }); }
 });
 
