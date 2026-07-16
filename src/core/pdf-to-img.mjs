@@ -9,7 +9,9 @@ import * as pdfjs from "pdfjs-dist/legacy/build/pdf.mjs";
  * @returns {{ page: number, buffer: Buffer }[]}
  */
 export async function pdfToImg(buffer, options = {}) {
-  const scale = Number(options.scale ?? 2);
+  // clamp: scale sem limite permite alocar canvas arbitrariamente grande (DoS)
+  const rawScale = options.scale === "" || options.scale == null ? 2 : Number(options.scale);
+  const scale = Number.isFinite(rawScale) ? Math.min(Math.max(rawScale, 0.5), 4) : 2;
 
   const doc = await pdfjs.getDocument({ data: new Uint8Array(buffer) }).promise;
   const total = doc.numPages;
