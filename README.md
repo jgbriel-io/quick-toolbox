@@ -1,5 +1,7 @@
 # Image & PDF Toolset
 
+[![CI](https://github.com/jgbriel-io/Image-Pdf-Toolset/actions/workflows/ci.yml/badge.svg)](https://github.com/jgbriel-io/Image-Pdf-Toolset/actions/workflows/ci.yml)
+
 A local toolkit for processing images and PDFs — available as both a **CLI** and a **web UI**.
 
 ## Features
