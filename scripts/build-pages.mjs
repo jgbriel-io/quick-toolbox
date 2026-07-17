@@ -37,7 +37,7 @@ function buildNav(catalog) {
   return [...groupByCategory(catalog).entries()]
     .map(([category, items]) => {
       const links = items
-        .map((t) => `      <a class="nav-link" href="/tools/${t.slug}/">${t.name}</a>`)
+        .map((t) => `      <a class="nav-link" href="/tools/${t.slug}/"><span class="nav-icon">${t.icon}</span>${t.name}</a>`)
         .join("\n");
       return `    <div class="nav-section">\n      <span class="nav-section-title">${category}</span>\n${links}\n    </div>`;
     })
@@ -49,7 +49,8 @@ function buildHomeContent(catalog) {
     .map(([category, items]) => {
       const cards = items
         .map(
-          (t) => `      <a class="tool-card" href="/tools/${t.slug}/">
+          (t) => `      <a class="tool-card" href="/tools/${t.slug}/" data-category="${category}">
+        <span class="tool-card-icon">${t.icon}</span>
         <span class="tool-card-name">${t.name}</span>
         <span class="tool-card-desc">${t.description}</span>
       </a>`
