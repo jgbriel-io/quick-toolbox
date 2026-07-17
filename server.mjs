@@ -6,14 +6,16 @@ import { buildPages } from "./scripts/build-pages.mjs";
 
 const app = express();
 
-// index.html é single-file (script/style inline, sem build) — CSP padrão do
-// helmet bloquearia os dois, então libera 'unsafe-inline' pra script/style
+// páginas geradas usam <script type="module"> inline por ferramenta (sem build) —
+// CSP padrão do helmet bloquearia isso, então libera 'unsafe-inline' pra script/style.
+// style-src/font-src também precisam do Google Fonts (design system compartilhado).
 app.use(helmet({
   contentSecurityPolicy: {
     directives: {
       ...helmet.contentSecurityPolicy.getDefaultDirectives(),
       "script-src": ["'self'", "'unsafe-inline'"],
-      "style-src": ["'self'", "'unsafe-inline'"],
+      "style-src": ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
+      "font-src": ["'self'", "https://fonts.gstatic.com"],
     },
   },
 }));
