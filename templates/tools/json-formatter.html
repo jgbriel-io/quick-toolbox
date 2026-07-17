@@ -1,0 +1,56 @@
+<div class="tool-page">
+  <h1>JSON Formatter &amp; Validator</h1>
+  <p class="tool-intro">
+    Paste any JSON payload below to instantly format it with consistent indentation
+    or catch a syntax error before it breaks your code. Everything runs locally in
+    your browser — nothing you paste here is ever sent to a server, so it is safe to
+    use with real API responses, config files, or production data you would rather
+    not upload anywhere.
+  </p>
+
+  <div class="tool-grid">
+    <div class="field">
+      <label class="field-label" for="jsonInput">Input</label>
+      <textarea id="jsonInput" rows="14" placeholder='{"hello": "world"}'></textarea>
+    </div>
+    <div class="field">
+      <label class="field-label" for="jsonOutput">Output</label>
+      <textarea id="jsonOutput" rows="14" readonly></textarea>
+    </div>
+  </div>
+
+  <div class="tool-actions">
+    <button id="formatBtn" class="submit-btn">Format</button>
+    <select id="indentSelect">
+      <option value="2">2 spaces</option>
+      <option value="4">4 spaces</option>
+      <option value="tab">Tab</option>
+    </select>
+  </div>
+
+  <div id="jsonError" class="result-inner error hidden"></div>
+</div>
+
+<script type="module">
+  import { formatJson } from "./logic.mjs";
+
+  const input = document.getElementById("jsonInput");
+  const output = document.getElementById("jsonOutput");
+  const errBox = document.getElementById("jsonError");
+  const indentSelect = document.getElementById("indentSelect");
+
+  document.getElementById("formatBtn").addEventListener("click", () => {
+    const raw = indentSelect.value;
+    const indent = raw === "tab" ? "\t" : Number(raw);
+    const { output: result, error } = formatJson(input.value, { indent });
+
+    if (error) {
+      errBox.textContent = `Error: ${error}`;
+      errBox.classList.remove("hidden");
+      output.value = "";
+    } else {
+      errBox.classList.add("hidden");
+      output.value = result;
+    }
+  });
+</script>

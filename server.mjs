@@ -2,6 +2,7 @@ import express from "express";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import routes from "./src/web/routes.mjs";
+import { buildPages } from "./scripts/build-pages.mjs";
 
 const app = express();
 
@@ -17,7 +18,10 @@ app.use(helmet({
   },
 }));
 
-// endpoint público sem auth — limita abuso por IP
+app.use(express.static("public"));
+
+// endpoint público sem auth — limita abuso por IP. Escopado só aos endpoints
+// de processamento (routes), não à navegação/assets estáticos acima
 app.use(rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 100,
@@ -25,7 +29,6 @@ app.use(rateLimit({
   legacyHeaders: false,
 }));
 
-app.use(express.static("public"));
 app.use(routes);
 
 // handler global — evita vazar stack trace (ex: erro de limite do multer)
@@ -34,4 +37,8 @@ app.use((err, req, res, next) => {
 });
 
 const PORT = process.env.PORT || 3001;
+
+// regenera public/tools/ a partir dos partials + catálogo antes de aceitar tráfego —
+// garante que a página gerada nunca fica desatualizada em relação ao source
+await buildPages();
 app.listen(PORT, () => console.log(`image-tools rodando em http://localhost:${PORT}`));
