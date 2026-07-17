@@ -172,6 +172,12 @@ Nunca cruzar camadas: core não conhece Express, web não conhece fs diretamente
 - [ ] Comando registrado em `index.mjs`
 - [ ] README atualizado com exemplo de uso
 
+## Issue Tracker
+
+PRDs e planos grandes vão pro GitHub Issues deste repo (`jgbriel-io/Image-Pdf-Toolset`).
+Label de triagem: `ready-for-agent` — aplicada quando o PRD está pronto pra um agente implementar,
+sem necessidade de triagem adicional.
+
 ## Comportamento do Assistente
 
 ### Princípios
