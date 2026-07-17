@@ -1,8 +1,10 @@
-# Image & PDF Toolset
+# QuickToolbox
 
 [![CI](https://github.com/jgbriel-io/Image-Pdf-Toolset/actions/workflows/ci.yml/badge.svg)](https://github.com/jgbriel-io/Image-Pdf-Toolset/actions/workflows/ci.yml)
 
-A local toolkit for processing images and PDFs — available as both a **CLI** and a **web UI**.
+Free, browser-based image, PDF, and dev tools — no signup, no upload limits beyond
+fair use. The image/PDF operations are also available as a standalone **CLI** for
+local batch processing.
 
 ## Features
 
@@ -27,6 +29,20 @@ A local toolkit for processing images and PDFs — available as both a **CLI** a
 | `img-to-pdf` | Convert one or more images into a PDF |
 | `pdf-to-img` | Render PDF pages as PNG images (ZIP) |
 
+### 🛠 Dev Tools
+| Tool | Description |
+|------|-------------|
+| JSON Formatter | Format and validate JSON, entirely client-side |
+| Base64 Encode/Decode | Encode/decode text to/from Base64 |
+| UUID Generator | Generate one or many v4 UUIDs |
+| Timestamp Converter | Unix timestamp ↔ human-readable date |
+| Color Converter | Convert between HEX/RGB/HSL with a live swatch |
+| Regex Tester | Test a regex against sample text, matches highlighted |
+| Markdown Preview | Live Markdown → HTML preview, side by side |
+| URL Encoder/Decoder | Percent-encode/decode URL components |
+
+All Dev Tools run 100% in the browser — no file or text is ever sent to the server.
+
 ## Setup
 
 ```bash
@@ -37,10 +53,12 @@ npm install
 
 ```bash
 npm start
-# → http://localhost:3000
+# → http://localhost:3001
 ```
 
-Upload a file, pick an operation, download the result.
+Every tool lives at its own URL under `/tools/<slug>/`, generated at boot from
+`templates/` + `src/catalog/tools.mjs`. Image/PDF tools upload a file and download
+the result; Dev Tools process everything client-side.
 
 ## CLI
 
@@ -103,13 +121,21 @@ Lists all images with size, dimensions, and estimated WebP savings. Warns on fil
 
 ```
 src/
-├── core/   # Pure functions (buffer → buffer), shared by CLI and web
-├── cli/    # Directory adapters for CLI usage
-└── web/    # Express routes
+├── core/     # Pure functions (buffer → buffer) for image/PDF ops, shared by CLI and web
+├── cli/      # Directory adapters for CLI usage
+├── web/      # Express routes (upload endpoints for image/PDF ops)
+├── tools/    # Pure logic for client-side dev tools (input → output, no I/O)
+└── catalog/  # tools.mjs — single source of truth for nav, home page, sitemap
+templates/
+├── partials/ # layout/header/footer shared by every generated page
+└── tools/    # per-tool content (H1, intro copy, form markup, inline script)
 public/
-└── index.html
-index.mjs   # CLI entry point
-server.mjs  # Web entry point
+├── shared/   # shared CSS + upload-widget.mjs, served as-is
+└── tools/    # generated at boot by scripts/build-pages.mjs — not committed
+scripts/
+└── build-pages.mjs  # generates public/index.html + public/tools/<slug>/
+index.mjs     # CLI entry point
+server.mjs    # Web entry point
 ```
 
 ## License

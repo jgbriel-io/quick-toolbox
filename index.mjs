@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * image-tools CLI
+ * QuickToolbox CLI
  * Uso: node index.mjs <comando> <diretório> [opções]
  *
  * Comandos:
@@ -19,7 +19,7 @@ const COMMANDS = { compress: compressDir, blur: blurDir, report: reportDir };
 
 if (!command || !COMMANDS[command]) {
   console.log(`
-image-tools — otimizador de imagens
+QuickToolbox CLI — otimizador de imagens e PDFs
 
 Uso: node index.mjs <comando> <diretório> [opções]
 

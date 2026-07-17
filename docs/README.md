@@ -1,4 +1,4 @@
-# Documentação — image-tools
+# Documentação — QuickToolbox
 
 ## Índice
 

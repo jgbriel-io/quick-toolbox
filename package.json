@@ -1,10 +1,10 @@
 {
-  "name": "image-tools",
+  "name": "quicktoolbox",
   "version": "1.0.0",
-  "description": "CLI standalone para otimização de imagens",
+  "description": "QuickToolbox — free online image, PDF and dev tools, plus a standalone CLI for the image/PDF operations",
   "type": "module",
   "bin": {
-    "image-tools": "./index.mjs"
+    "quicktoolbox": "./index.mjs"
   },
   "scripts": {
     "start": "node server.mjs",

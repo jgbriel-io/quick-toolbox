@@ -1,6 +1,8 @@
-# image-tools
+# QuickToolbox
 
-Toolkit local para processar imagens e PDFs. Disponível como CLI e Web UI.
+Hub web multi-ferramenta (imagem, PDF, dev tools) — cada ferramenta em página própria,
+gerada em boot a partir de partials compartilhados. As 13 operações de imagem/PDF
+também funcionam como CLI standalone.
 
 ## Operações Disponíveis
 
@@ -25,13 +27,27 @@ Toolkit local para processar imagens e PDFs. Disponível como CLI e Web UI.
 | `img-to-pdf` | Imagens → PDF |
 | `pdf-to-img` | Renderizar páginas como PNG (ZIP) |
 
+### Dev Tools (100% client-side, sem round-trip ao servidor)
+| Ferramenta | O que faz |
+|------------|-----------|
+| `json-formatter` | Formatar/validar JSON |
+| `base64` | Encode/decode Base64 |
+| `uuid` | Gerar UUID v4 (um ou em lote) |
+| `timestamp` | Unix timestamp ↔ data legível |
+| `color-converter` | HEX/RGB/HSL com preview visual |
+| `regex-tester` | Testar regex contra texto, matches destacados |
+| `markdown-preview` | Preview de Markdown ao vivo |
+| `url-encoder` | Percent-encode/decode |
+
+Catálogo aberto — cresce continuamente sem teto fixo (ver `docs/prd-quicktoolbox.md`).
+
 ## Comandos
 
 ```bash
 # Web UI
-npm start   # → http://localhost:3000
+npm start   # → http://localhost:3001
 
-# CLI
+# CLI (operações de imagem/PDF)
 node index.mjs <command> <dir> [options]
 node index.mjs compress ./images --format=avif --quality=75
 node index.mjs blur ./images --output=blur-map.json
@@ -94,7 +110,7 @@ export async function compress(filePath) { ... }
 
 ```
 src/
-  core/               # Funções puras: (Buffer, opts) → Buffer
+  core/               # Funções puras (imagem/PDF): (Buffer, opts) → Buffer
     compress.mjs      # PNG/JPG → WebP/AVIF
     resize.mjs        # Redimensionar com fit modes
     rotate.mjs        # Rotacionar / auto-orient EXIF
@@ -114,14 +130,32 @@ src/
     blur.mjs
     report.mjs
 
-  web/                # Rotas Express
+  web/                # Rotas Express (só as 13 operações de imagem/PDF)
     routes.mjs        # Todas as rotas montadas aqui
 
+  tools/              # Funções puras (dev tools client-side): (input, opts) → output
+    json-formatter.mjs, base64.mjs, uuid.mjs, timestamp.mjs,
+    color-converter.mjs, regex-tester.mjs, markdown-preview.mjs, url-encoder.mjs
+
+  catalog/
+    tools.mjs         # Fonte única: nav, home page, sitemap. Add ferramenta = 1 entrada aqui
+
+templates/
+  partials/           # layout.html, header.html, footer.html — compartilhados por toda página
+  tools/              # <slug>.html — H1, copy, markup do form, <script type="module"> por ferramenta
+
+scripts/
+  build-pages.mjs     # Gera public/index.html + public/tools/<slug>/ no boot do server
+
 public/
-  index.html          # Web UI (single file, sem build step)
+  shared/
+    styles.css        # CSS compartilhado (design tokens, componentes)
+    upload-widget.mjs # Wiring de upload/preview reusado pelas 13 páginas de imagem/PDF
+  tools/              # GERADO no boot — não commitado (.gitignore)
+  index.html          # GERADO no boot — não commitado (.gitignore)
 
 index.mjs             # Entry point CLI
-server.mjs            # Entry point web (Express)
+server.mjs            # Entry point web (Express) — roda buildPages() antes de listen()
 package.json
 ```
 
@@ -130,9 +164,13 @@ package.json
 - **`src/core/`** — sem imports de `fs`, `path`, `express`. Só `sharp`, `pdf-lib`, `pdfjs-dist`, `@napi-rs/canvas`, `jszip`
 - **`src/cli/`** — usa `fs/promises`, `path`, `glob` ou `readdir` para iterar arquivos
 - **`src/web/routes.mjs`** — todas as rotas em um arquivo; multer configurado aqui
-- **`public/index.html`** — UI completa em arquivo único, sem framework, sem build
+- **`src/tools/`** — mesma regra do `src/core/`: puro, sem I/O, sem DOM. Importado tanto pelo teste (`node:test`) quanto pela página (`<script type="module">`, copiado pra `public/tools/<slug>/logic.mjs` no build)
+- **`src/catalog/tools.mjs`** — única fonte de nav/home/sitemap. Nunca duplicar lista de ferramentas em outro lugar
+- **`templates/`** — sem lógica condicional além de popular título/meta/H1 por página; qualquer coisa a mais é sinal de "framework escondido"
+- **`public/shared/upload-widget.mjs`** — único módulo de upload/preview; nunca duplicar por página de imagem/PDF
+- **`public/tools/` e `public/index.html`** — sempre gerados, nunca editados à mão nem commitados
 - **`index.mjs`** — switch/case por comando, delega para `src/cli/`
-- **`server.mjs`** — monta rotas, serve `public/`, inicia na porta 3000
+- **`server.mjs`** — roda `buildPages()`, monta rotas, serve `public/`, inicia na porta 3001
 
 ## Regras Rígidas
 
@@ -164,13 +202,23 @@ src/web/    → recebe upload, chama core, envia resposta
 
 Nunca cruzar camadas: core não conhece Express, web não conhece fs diretamente.
 
-### Checklist ao Adicionar Operação
+### Checklist ao Adicionar Operação de Imagem/PDF
 
 - [ ] Função core em `src/core/<operacao>.mjs` — recebe Buffer, retorna Buffer
 - [ ] Adapter CLI em `src/cli/<operacao>.mjs` — lê dir, itera arquivos, chama core
 - [ ] Rota web em `src/web/routes.mjs` — upload via multer, chama core, responde
 - [ ] Comando registrado em `index.mjs`
+- [ ] Página em `templates/tools/<slug>.html`, usando `public/shared/upload-widget.mjs`
+- [ ] Entrada em `src/catalog/tools.mjs` (categoria "Image" ou "PDF")
 - [ ] README atualizado com exemplo de uso
+
+### Checklist ao Adicionar Dev Tool (client-side)
+
+- [ ] Função pura em `src/tools/<slug>.mjs` — `(input, opções) → output`, sem I/O/DOM
+- [ ] Teste em `test/<slug>.test.mjs` — input válido, inválido, vazio (via `node:test`)
+- [ ] Página em `templates/tools/<slug>.html` — H1 e copy únicos, `<script type="module">` importando `./logic.mjs`
+- [ ] Entrada em `src/catalog/tools.mjs` (categoria "Dev Tools")
+- [ ] `npm test` e `npm run build:pages` passam limpo
 
 ## Issue Tracker
 
@@ -215,8 +263,11 @@ sem necessidade de triagem adicional.
 **"melhora isso" / "refatora"**
 → Simplificar lógica, remover duplicação, melhorar nomes. Preservar comportamento exatamente.
 
-**"adiciona operação X"**
-→ Criar `src/core/x.mjs` (puro), `src/cli/x.mjs` (adapter), rota em `src/web/routes.mjs`, registrar em `index.mjs`.
+**"adiciona operação X" (imagem/PDF, precisa de servidor)**
+→ Criar `src/core/x.mjs` (puro), `src/cli/x.mjs` (adapter), rota em `src/web/routes.mjs`, registrar em `index.mjs`, página em `templates/tools/x.html` reusando `upload-widget.mjs`, entrada em `src/catalog/tools.mjs`.
+
+**"adiciona ferramenta X" (dev tool, client-side)**
+→ Criar `src/tools/x.mjs` (puro, sem I/O/DOM), `test/x.test.mjs`, página em `templates/tools/x.html` com `<script type="module">` importando `./logic.mjs`, entrada em `src/catalog/tools.mjs` categoria "Dev Tools".
 
 **"faz funcionar no CLI e na web"**
 → Lógica no core, adapters separados. Nunca duplicar lógica entre CLI e web.

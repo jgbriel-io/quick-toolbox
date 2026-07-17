@@ -41,4 +41,4 @@ const PORT = process.env.PORT || 3001;
 // regenera public/tools/ a partir dos partials + catálogo antes de aceitar tráfego —
 // garante que a página gerada nunca fica desatualizada em relação ao source
 await buildPages();
-app.listen(PORT, () => console.log(`image-tools rodando em http://localhost:${PORT}`));
+app.listen(PORT, () => console.log(`QuickToolbox rodando em http://localhost:${PORT}`));
