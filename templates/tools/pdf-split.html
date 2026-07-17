@@ -1,0 +1,37 @@
+<div class="tool-page">
+  <h1>Split PDF</h1>
+  <p class="tool-intro">
+    Split a PDF into individual pages. Upload one file and get back a ZIP archive
+    containing one PDF per page, ready to download and use separately.
+  </p>
+
+  <div class="drop-zone pdf" id="dropZone" role="button" tabindex="0" aria-label="Upload PDF file">
+    <span class="drop-icon">↑</span>
+    <div class="drop-main">Drag &amp; drop or <strong>click to select</strong></div>
+    <div class="drop-hint" id="dropHint">PDF file</div>
+    <input type="file" id="fileInput" accept="application/pdf" style="display:none" />
+  </div>
+
+  <button class="submit-btn" id="submitBtn" disabled>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    Process
+  </button>
+
+  <div id="result">
+    <div class="result-inner" id="resultInner"></div>
+    <img id="preview" alt="preview" />
+  </div>
+</div>
+
+<script type="module">
+  import { createUploadWidget } from "/shared/upload-widget.mjs";
+
+  createUploadWidget({
+    endpoint: "/pdf-split",
+    fileField: "pdf",
+    accept: "application/pdf",
+    multiple: false,
+    max: 1,
+    pdfOutput: true,
+  });
+</script>

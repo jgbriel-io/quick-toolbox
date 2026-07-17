@@ -1,0 +1,59 @@
+<div class="tool-page">
+  <h1>PDF to Images</h1>
+  <p class="tool-intro">
+    Render PDF pages as PNG images. Leave the pages field empty to convert the whole
+    document, or list specific pages. Returns a ZIP archive with one PNG per page.
+  </p>
+
+  <div class="drop-zone pdf" id="dropZone" role="button" tabindex="0" aria-label="Upload PDF file">
+    <span class="drop-icon">↑</span>
+    <div class="drop-main">Drag &amp; drop or <strong>click to select</strong></div>
+    <div class="drop-hint" id="dropHint">PDF file</div>
+    <input type="file" id="fileInput" accept="application/pdf" style="display:none" />
+  </div>
+
+  <div class="opts-card">
+    <div class="opts-card-title">Options</div>
+    <div class="row-2">
+      <div class="field">
+        <label class="field-label" for="pdfToImgPages">Pages <span class="tip" data-tip="Leave empty to convert all pages.">?</span></label>
+        <input type="text" id="pdfToImgPages" placeholder="empty = all" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="pdfToImgScale">Scale <span class="tip" data-tip="Higher scale = better quality but larger files.">?</span></label>
+        <select id="pdfToImgScale">
+          <option value="1">1× fast</option>
+          <option value="2" selected>2× default</option>
+          <option value="3">3× high quality</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <button class="submit-btn" id="submitBtn" disabled>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    Process
+  </button>
+
+  <div id="result">
+    <div class="result-inner" id="resultInner"></div>
+    <img id="preview" alt="preview" />
+  </div>
+</div>
+
+<script type="module">
+  import { createUploadWidget } from "/shared/upload-widget.mjs";
+
+  createUploadWidget({
+    endpoint: "/pdf-to-img",
+    fileField: "pdf",
+    accept: "application/pdf",
+    multiple: false,
+    max: 1,
+    pdfOutput: true,
+    fields: [
+      { id: "pdfToImgPages", name: "pages" },
+      { id: "pdfToImgScale", name: "scale" },
+    ],
+  });
+</script>

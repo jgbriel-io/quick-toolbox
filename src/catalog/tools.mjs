@@ -50,6 +50,36 @@ export const tools = [
     description: "Analyze an image's size, dimensions, and estimated savings if converted to WebP.",
   },
   {
+    slug: "pdf-merge",
+    name: "Merge PDFs",
+    category: "PDF",
+    description: "Combine multiple PDF files into a single document, in upload order.",
+  },
+  {
+    slug: "pdf-split",
+    name: "Split PDF",
+    category: "PDF",
+    description: "Split a PDF into individual pages, returned as a ZIP archive.",
+  },
+  {
+    slug: "pdf-extract",
+    name: "Extract Pages",
+    category: "PDF",
+    description: "Extract specific pages from a PDF into a new document.",
+  },
+  {
+    slug: "img-to-pdf",
+    name: "Images to PDF",
+    category: "PDF",
+    description: "Convert one or more images into a single PDF document, one image per page.",
+  },
+  {
+    slug: "pdf-to-img",
+    name: "PDF to Images",
+    category: "PDF",
+    description: "Render PDF pages as PNG images, returned as a ZIP archive.",
+  },
+  {
     slug: "json-formatter",
     name: "JSON Formatter",
     category: "Dev Tools",

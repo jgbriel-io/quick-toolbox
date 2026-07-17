@@ -1,0 +1,46 @@
+<div class="tool-page">
+  <h1>Extract PDF Pages</h1>
+  <p class="tool-intro">
+    Extract specific pages from a PDF into a brand-new document. Upload a file,
+    list the page numbers you want, and download just those pages.
+  </p>
+
+  <div class="drop-zone pdf" id="dropZone" role="button" tabindex="0" aria-label="Upload PDF file">
+    <span class="drop-icon">↑</span>
+    <div class="drop-main">Drag &amp; drop or <strong>click to select</strong></div>
+    <div class="drop-hint" id="dropHint">PDF file</div>
+    <input type="file" id="fileInput" accept="application/pdf" style="display:none" />
+  </div>
+
+  <div class="opts-card">
+    <div class="opts-card-title">Options</div>
+    <div class="field">
+      <label class="field-label" for="extractPages">Pages <span class="tip" data-tip="Comma-separated page numbers, e.g. 1,3,5">?</span></label>
+      <input type="text" id="extractPages" placeholder="1,2,3" />
+    </div>
+  </div>
+
+  <button class="submit-btn" id="submitBtn" disabled>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    Process
+  </button>
+
+  <div id="result">
+    <div class="result-inner" id="resultInner"></div>
+    <img id="preview" alt="preview" />
+  </div>
+</div>
+
+<script type="module">
+  import { createUploadWidget } from "/shared/upload-widget.mjs";
+
+  createUploadWidget({
+    endpoint: "/pdf-extract",
+    fileField: "pdf",
+    accept: "application/pdf",
+    multiple: false,
+    max: 1,
+    pdfOutput: true,
+    fields: [{ id: "extractPages", name: "pages" }],
+  });
+</script>
