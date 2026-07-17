@@ -18,3 +18,4 @@ blur-map.json
 
 # Páginas geradas em boot a partir de templates/ + src/catalog/ (build-pages.mjs)
 public/tools/
+public/index.html

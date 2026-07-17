@@ -11,15 +11,19 @@ import { tools } from "../src/catalog/tools.mjs";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
 const OUT_DIR = join(ROOT, "public", "tools");
+const HOME_PATH = join(ROOT, "public", "index.html");
 
-function buildNav(catalog) {
+function groupByCategory(catalog) {
   const byCategory = new Map();
   for (const tool of catalog) {
     if (!byCategory.has(tool.category)) byCategory.set(tool.category, []);
     byCategory.get(tool.category).push(tool);
   }
+  return byCategory;
+}
 
-  return [...byCategory.entries()]
+function buildNav(catalog) {
+  return [...groupByCategory(catalog).entries()]
     .map(([category, items]) => {
       const links = items
         .map((t) => `      <a class="nav-link" href="/tools/${t.slug}/">${t.name}</a>`)
@@ -27,6 +31,36 @@ function buildNav(catalog) {
       return `    <div class="nav-section">\n      <span class="nav-section-title">${category}</span>\n${links}\n    </div>`;
     })
     .join("\n");
+}
+
+function buildHomeContent(catalog) {
+  const sections = [...groupByCategory(catalog).entries()]
+    .map(([category, items]) => {
+      const cards = items
+        .map(
+          (t) => `      <a class="tool-card" href="/tools/${t.slug}/">
+        <span class="tool-card-name">${t.name}</span>
+        <span class="tool-card-desc">${t.description}</span>
+      </a>`
+        )
+        .join("\n");
+      return `  <section class="tool-category">
+    <h2>${category}</h2>
+    <div class="tool-cards">
+${cards}
+    </div>
+  </section>`;
+    })
+    .join("\n");
+
+  return `<div class="home-page">
+  <h1>QuickToolbox</h1>
+  <p class="tool-intro">
+    Free, browser-based tools for image editing, PDF manipulation, and everyday dev
+    tasks. No signup, no upload limits beyond fair use — pick a tool below to get started.
+  </p>
+${sections}
+</div>`;
 }
 
 async function fileExists(path) {
@@ -46,6 +80,17 @@ export async function buildPages() {
   ]);
 
   const headerHtml = header.replace("{{NAV}}", buildNav(tools));
+
+  const homePage = layout
+    .replace("{{TITLE}}", "QuickToolbox — Free Online Image, PDF & Dev Tools")
+    .replace(
+      "{{DESCRIPTION}}",
+      "Compress images, merge PDFs, format JSON and more — free browser-based tools, no signup required."
+    )
+    .replace("{{HEADER}}", headerHtml)
+    .replace("{{FOOTER}}", footer)
+    .replace("{{CONTENT}}", buildHomeContent(tools));
+  await writeFile(HOME_PATH, homePage, "utf8");
 
   await rm(OUT_DIR, { recursive: true, force: true });
 
