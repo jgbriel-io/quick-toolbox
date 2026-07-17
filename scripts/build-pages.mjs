@@ -13,6 +13,16 @@ const ROOT = join(__dirname, "..");
 const OUT_DIR = join(ROOT, "public", "tools");
 const HOME_PATH = join(ROOT, "public", "index.html");
 
+// páginas estáticas fora do catálogo de ferramentas — não entram no nav/home,
+// só linkadas manualmente de onde fizer sentido (ex: privacy no footer)
+const staticPages = [
+  {
+    slug: "privacy",
+    title: "Privacy Policy — QuickToolbox",
+    description: "How QuickToolbox handles uploaded files, cookies, and third-party ad data.",
+  },
+];
+
 function groupByCategory(catalog) {
   const byCategory = new Map();
   for (const tool of catalog) {
@@ -91,6 +101,20 @@ export async function buildPages() {
     .replace("{{FOOTER}}", footer)
     .replace("{{CONTENT}}", buildHomeContent(tools));
   await writeFile(HOME_PATH, homePage, "utf8");
+
+  for (const page of staticPages) {
+    const content = await readFile(join(ROOT, `templates/pages/${page.slug}.html`), "utf8");
+    const html = layout
+      .replace("{{TITLE}}", page.title)
+      .replace("{{DESCRIPTION}}", page.description)
+      .replace("{{HEADER}}", headerHtml)
+      .replace("{{FOOTER}}", footer)
+      .replace("{{CONTENT}}", content);
+
+    const outDir = join(ROOT, "public", page.slug);
+    await mkdir(outDir, { recursive: true });
+    await writeFile(join(outDir, "index.html"), html, "utf8");
+  }
 
   await rm(OUT_DIR, { recursive: true, force: true });
 

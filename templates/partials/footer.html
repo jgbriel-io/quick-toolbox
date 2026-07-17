@@ -1,7 +1,21 @@
 <footer class="site-footer">
   <div class="site-footer-inner">
     <span>© 2026 QuickToolbox</span>
+    <a href="/privacy/">Privacy Policy</a>
     <a href="https://jgbriel.dev/" target="_blank" rel="noopener">jgbriel.dev</a>
     <a href="https://github.com/jgbriel-io" target="_blank" rel="noopener">GitHub</a>
   </div>
 </footer>
+
+<div id="consentBanner" class="consent-banner hidden" role="dialog" aria-label="Cookie consent">
+  <p class="consent-text">
+    We use cookies for basic site functionality and, once you accept, for ad
+    personalization. Until you choose, only non-personalized ads are shown.
+    <a href="/privacy/">Learn more</a>.
+  </p>
+  <div class="consent-actions">
+    <button id="consentReject" class="consent-btn consent-btn-ghost">Reject</button>
+    <button id="consentAccept" class="consent-btn">Accept</button>
+  </div>
+</div>
+<script type="module" src="/shared/consent-banner.mjs"></script>
