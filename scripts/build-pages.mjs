@@ -37,9 +37,17 @@ function buildNav(catalog) {
   return [...groupByCategory(catalog).entries()]
     .map(([category, items]) => {
       const links = items
-        .map((t) => `      <a class="nav-link" href="/tools/${t.slug}/"><span class="nav-icon">${t.icon}</span>${t.name}</a>`)
+        .map((t) => `        <a class="nav-link" href="/tools/${t.slug}/"><span class="nav-icon">${t.icon}</span>${t.name}</a>`)
         .join("\n");
-      return `    <div class="nav-section">\n      <span class="nav-section-title">${category}</span>\n${links}\n    </div>`;
+      return `    <div class="nav-dropdown">
+      <button class="nav-trigger" type="button" aria-expanded="false">
+        <span>${category}</span>
+        <span class="nav-caret">▾</span>
+      </button>
+      <div class="nav-menu">
+${links}
+      </div>
+    </div>`;
     })
     .join("\n");
 }

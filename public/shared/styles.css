@@ -59,10 +59,30 @@ body {
   text-decoration: none; font-size: 0.98rem; letter-spacing: -0.01em;
 }
 .site-logo-icon { color: var(--primary); font-size: 1.15rem; line-height: 1; }
-.site-nav { display: flex; flex-wrap: wrap; gap: 1.35rem; }
-.nav-section { display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
-.nav-section-title { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); font-weight: 600; }
-.nav-link { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--muted-2); text-decoration: none; font-size: 0.83rem; transition: color 0.15s; }
+.site-nav { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+
+.nav-dropdown { position: relative; }
+.nav-trigger {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  background: none; border: none; color: var(--muted-2); font-family: var(--font-body);
+  font-size: 0.83rem; font-weight: 500; cursor: pointer; padding: 0.4rem 0.6rem;
+  border-radius: var(--radius-sm); transition: color 0.15s, background 0.15s;
+}
+.nav-trigger:hover, .nav-trigger[aria-expanded="true"] { color: var(--primary); background: var(--surface); }
+.nav-caret { font-size: 0.6rem; color: var(--muted); transition: transform 0.15s; }
+.nav-trigger[aria-expanded="true"] .nav-caret { transform: rotate(180deg); }
+
+.nav-menu {
+  display: none; flex-direction: column; gap: 0.1rem;
+  position: absolute; top: calc(100% + 0.5rem); left: 0; z-index: 30; min-width: 200px;
+  background: var(--surface-2); border: 1px solid var(--border-hover); border-radius: var(--radius);
+  padding: 0.4rem; box-shadow: 0 14px 32px -12px rgba(0,0,0,0.6);
+}
+.nav-menu.open { display: flex; }
+.nav-menu .nav-link { padding: 0.5rem 0.6rem; border-radius: var(--radius-sm); }
+.nav-menu .nav-link:hover { background: var(--surface); }
+
+.nav-link { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--muted-2); text-decoration: none; font-size: 0.83rem; transition: color 0.15s; }
 .nav-link:hover { color: var(--primary); }
 .nav-icon { color: var(--muted); font-size: 0.85rem; width: 1em; text-align: center; transition: color 0.15s; }
 .nav-link:hover .nav-icon { color: var(--primary); }
