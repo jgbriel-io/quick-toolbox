@@ -1,0 +1,35 @@
+<div class="tool-page">
+  <h1>UUID Generator</h1>
+  <p class="tool-intro">
+    Generate random UUID v4 identifiers entirely in your browser. Pick how many you
+    need and copy them straight from the output box.
+  </p>
+
+  <div class="opts-card">
+    <div class="opts-card-title">Options</div>
+    <div class="field">
+      <label class="field-label" for="uuidCount">How many</label>
+      <input type="number" id="uuidCount" value="1" min="1" max="1000" />
+    </div>
+  </div>
+
+  <div class="tool-actions">
+    <button id="generateBtn" class="submit-btn">Generate</button>
+  </div>
+
+  <div class="field">
+    <label class="field-label" for="uuidOutput">Output</label>
+    <textarea id="uuidOutput" rows="14" readonly></textarea>
+  </div>
+</div>
+
+<script type="module">
+  import { generateUuids } from "./logic.mjs";
+
+  const countInput = document.getElementById("uuidCount");
+  const output = document.getElementById("uuidOutput");
+
+  document.getElementById("generateBtn").addEventListener("click", () => {
+    output.value = generateUuids(countInput.value).join("\n");
+  });
+</script>

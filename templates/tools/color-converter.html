@@ -1,0 +1,62 @@
+<div class="tool-page">
+  <h1>Color Converter</h1>
+  <p class="tool-intro">
+    Convert a color between HEX, RGB, and HSL. Paste a value in any of the three
+    formats and see the other two plus a live preview swatch — all in your browser.
+  </p>
+
+  <div class="opts-card">
+    <div class="opts-card-title">Color</div>
+    <div class="field">
+      <label class="field-label" for="colorInput">HEX, RGB, or HSL</label>
+      <input type="text" id="colorInput" value="#6366f1" placeholder="#6366f1, rgb(99, 102, 241), hsl(239, 84%, 67%)" />
+    </div>
+    <div class="tool-actions">
+      <button id="convertBtn" class="submit-btn">Convert</button>
+      <div id="swatch" style="width:36px;height:36px;border-radius:8px;border:1px solid var(--border);"></div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="field">
+      <label class="field-label" for="hexOutput">HEX</label>
+      <input type="text" id="hexOutput" readonly />
+    </div>
+    <div class="field">
+      <label class="field-label" for="rgbOutput">RGB</label>
+      <input type="text" id="rgbOutput" readonly />
+    </div>
+    <div class="field">
+      <label class="field-label" for="hslOutput">HSL</label>
+      <input type="text" id="hslOutput" readonly />
+    </div>
+  </div>
+
+  <div id="colorError" class="result-inner error hidden"></div>
+</div>
+
+<script type="module">
+  import { convertColor } from "./logic.mjs";
+
+  const input = document.getElementById("colorInput");
+  const swatch = document.getElementById("swatch");
+  const errBox = document.getElementById("colorError");
+
+  function run() {
+    const { hex, rgb, hsl, error } = convertColor(input.value);
+    if (error) {
+      errBox.textContent = `Error: ${error}`;
+      errBox.classList.remove("hidden");
+      swatch.style.background = "transparent";
+      return;
+    }
+    errBox.classList.add("hidden");
+    document.getElementById("hexOutput").value = hex;
+    document.getElementById("rgbOutput").value = rgb;
+    document.getElementById("hslOutput").value = hsl;
+    swatch.style.background = hex;
+  }
+
+  document.getElementById("convertBtn").addEventListener("click", run);
+  run();
+</script>

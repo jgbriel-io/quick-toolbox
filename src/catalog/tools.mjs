@@ -85,4 +85,46 @@ export const tools = [
     category: "Dev Tools",
     description: "Format and validate JSON online with clear syntax error messages. Runs entirely in your browser.",
   },
+  {
+    slug: "base64",
+    name: "Base64 Encode/Decode",
+    category: "Dev Tools",
+    description: "Encode text to Base64 or decode a Base64 string back to plain text, entirely in your browser.",
+  },
+  {
+    slug: "uuid",
+    name: "UUID Generator",
+    category: "Dev Tools",
+    description: "Generate random UUID v4 identifiers, one or many at once, entirely in your browser.",
+  },
+  {
+    slug: "timestamp",
+    name: "Timestamp Converter",
+    category: "Dev Tools",
+    description: "Convert Unix timestamps to human-readable dates and back, entirely in your browser.",
+  },
+  {
+    slug: "color-converter",
+    name: "Color Converter",
+    category: "Dev Tools",
+    description: "Convert colors between HEX, RGB, and HSL with a live preview swatch.",
+  },
+  {
+    slug: "regex-tester",
+    name: "Regex Tester",
+    category: "Dev Tools",
+    description: "Test a regular expression against sample text with matches highlighted live.",
+  },
+  {
+    slug: "markdown-preview",
+    name: "Markdown Preview",
+    category: "Dev Tools",
+    description: "Paste Markdown and see the rendered HTML preview update live, side by side.",
+  },
+  {
+    slug: "url-encoder",
+    name: "URL Encoder/Decoder",
+    category: "Dev Tools",
+    description: "Percent-encode or decode URL components entirely in your browser.",
+  },
 ];

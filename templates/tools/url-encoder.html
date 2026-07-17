@@ -1,0 +1,48 @@
+<div class="tool-page">
+  <h1>URL Encoder &amp; Decoder</h1>
+  <p class="tool-intro">
+    Percent-encode text for safe use in a URL, or decode an already-encoded URL
+    component back to plain text. Everything runs locally in your browser.
+  </p>
+
+  <div class="tool-grid">
+    <div class="field">
+      <label class="field-label" for="urlInput">Input</label>
+      <textarea id="urlInput" rows="10" placeholder="Type text or paste an encoded URL"></textarea>
+    </div>
+    <div class="field">
+      <label class="field-label" for="urlOutput">Output</label>
+      <textarea id="urlOutput" rows="10" readonly></textarea>
+    </div>
+  </div>
+
+  <div class="tool-actions">
+    <button id="encodeBtn" class="submit-btn">Encode</button>
+    <button id="decodeBtn" class="submit-btn">Decode</button>
+  </div>
+
+  <div id="urlError" class="result-inner error hidden"></div>
+</div>
+
+<script type="module">
+  import { encodeUrl, decodeUrl } from "./logic.mjs";
+
+  const input = document.getElementById("urlInput");
+  const output = document.getElementById("urlOutput");
+  const errBox = document.getElementById("urlError");
+
+  function run(fn) {
+    const { output: result, error } = fn(input.value);
+    if (error) {
+      errBox.textContent = `Error: ${error}`;
+      errBox.classList.remove("hidden");
+      output.value = "";
+    } else {
+      errBox.classList.add("hidden");
+      output.value = result;
+    }
+  }
+
+  document.getElementById("encodeBtn").addEventListener("click", () => run(encodeUrl));
+  document.getElementById("decodeBtn").addEventListener("click", () => run(decodeUrl));
+</script>

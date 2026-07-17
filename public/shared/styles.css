@@ -139,6 +139,7 @@ textarea:focus, select:focus, input:focus { outline: none; border-color: var(--p
 #result { display: none; }
 #preview { max-width: 100%; border-radius: var(--radius-sm); margin-top: 0.75rem; display: none; border: 1px solid var(--border); }
 pre { white-space: pre-wrap; word-break: break-all; font-size: 0.72rem; margin-top: 0.5rem; color: var(--muted); font-family: 'SF Mono', 'Fira Code', monospace; }
+mark { background: var(--primary-dim); color: #a5b4fc; padding: 0 2px; border-radius: 2px; }
 
 @keyframes spin { to { transform: rotate(360deg); } }
 

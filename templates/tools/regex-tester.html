@@ -1,0 +1,77 @@
+<div class="tool-page">
+  <h1>Regex Tester</h1>
+  <p class="tool-intro">
+    Test a regular expression against sample text and see every match highlighted.
+    Everything runs locally in your browser — nothing is sent to a server.
+  </p>
+
+  <div class="opts-card">
+    <div class="opts-card-title">Pattern</div>
+    <div class="row-2">
+      <div class="field">
+        <label class="field-label" for="pattern">Regex</label>
+        <input type="text" id="pattern" placeholder="\d+" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="flags">Flags <span class="tip" data-tip="e.g. i for case-insensitive, m for multiline. g is always applied.">?</span></label>
+        <input type="text" id="flags" placeholder="i" />
+      </div>
+    </div>
+  </div>
+
+  <div class="field">
+    <label class="field-label" for="sampleText">Sample text</label>
+    <textarea id="sampleText" rows="10" placeholder="Paste text to test against"></textarea>
+  </div>
+
+  <div class="tool-actions">
+    <button id="testBtn" class="submit-btn">Test</button>
+  </div>
+
+  <div class="field">
+    <label class="field-label">Result</label>
+    <div id="matchResult" class="result-inner"></div>
+  </div>
+</div>
+
+<script type="module">
+  import { testRegex } from "./logic.mjs";
+
+  function escapeHtml(str) {
+    return str
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  function highlight(text, matches) {
+    if (!matches.length) return escapeHtml(text);
+    let out = "";
+    let cursor = 0;
+    for (const { match, index } of matches) {
+      out += escapeHtml(text.slice(cursor, index));
+      out += `<mark>${escapeHtml(match)}</mark>`;
+      cursor = index + match.length;
+    }
+    out += escapeHtml(text.slice(cursor));
+    return out;
+  }
+
+  document.getElementById("testBtn").addEventListener("click", () => {
+    const pattern = document.getElementById("pattern").value;
+    const flags = document.getElementById("flags").value;
+    const text = document.getElementById("sampleText").value;
+    const resultBox = document.getElementById("matchResult");
+
+    const { matches, error } = testRegex(pattern, text, flags);
+
+    if (error) {
+      resultBox.className = "result-inner error";
+      resultBox.textContent = `Error: ${error}`;
+      return;
+    }
+
+    resultBox.className = "result-inner success";
+    resultBox.innerHTML = `${matches.length} match${matches.length === 1 ? "" : "es"}<pre>${highlight(text, matches)}</pre>`;
+  });
+</script>

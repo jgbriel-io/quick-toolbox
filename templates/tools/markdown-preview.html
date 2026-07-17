@@ -1,0 +1,34 @@
+<div class="tool-page">
+  <h1>Markdown Preview</h1>
+  <p class="tool-intro">
+    Paste Markdown and see the rendered HTML update live, side by side. Supports
+    headings, lists, links, bold/italic, and inline code — all rendered locally
+    in your browser.
+  </p>
+
+  <div class="tool-grid">
+    <div class="field">
+      <label class="field-label" for="mdInput">Markdown</label>
+      <textarea id="mdInput" rows="18" placeholder="# Hello&#10;&#10;- one&#10;- two&#10;&#10;[a link](https://example.com)"></textarea>
+    </div>
+    <div class="field">
+      <label class="field-label">Preview</label>
+      <div id="mdPreview" class="result-inner" style="min-height: 340px;"></div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import { renderMarkdown } from "./logic.mjs";
+
+  const input = document.getElementById("mdInput");
+  const preview = document.getElementById("mdPreview");
+
+  function run() {
+    const { html } = renderMarkdown(input.value);
+    preview.innerHTML = html;
+  }
+
+  input.addEventListener("input", run);
+  run();
+</script>

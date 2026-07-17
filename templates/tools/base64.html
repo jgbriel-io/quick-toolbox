@@ -1,0 +1,48 @@
+<div class="tool-page">
+  <h1>Base64 Encoder &amp; Decoder</h1>
+  <p class="tool-intro">
+    Encode text to Base64 or decode a Base64 string back to plain text. Everything
+    runs locally in your browser — nothing you paste here is ever sent to a server.
+  </p>
+
+  <div class="tool-grid">
+    <div class="field">
+      <label class="field-label" for="b64Input">Input</label>
+      <textarea id="b64Input" rows="14" placeholder="Type text or paste Base64 to decode"></textarea>
+    </div>
+    <div class="field">
+      <label class="field-label" for="b64Output">Output</label>
+      <textarea id="b64Output" rows="14" readonly></textarea>
+    </div>
+  </div>
+
+  <div class="tool-actions">
+    <button id="encodeBtn" class="submit-btn">Encode</button>
+    <button id="decodeBtn" class="submit-btn">Decode</button>
+  </div>
+
+  <div id="b64Error" class="result-inner error hidden"></div>
+</div>
+
+<script type="module">
+  import { base64Encode, base64Decode } from "./logic.mjs";
+
+  const input = document.getElementById("b64Input");
+  const output = document.getElementById("b64Output");
+  const errBox = document.getElementById("b64Error");
+
+  function run(fn) {
+    const { output: result, error } = fn(input.value);
+    if (error) {
+      errBox.textContent = `Error: ${error}`;
+      errBox.classList.remove("hidden");
+      output.value = "";
+    } else {
+      errBox.classList.add("hidden");
+      output.value = result;
+    }
+  }
+
+  document.getElementById("encodeBtn").addEventListener("click", () => run(base64Encode));
+  document.getElementById("decodeBtn").addEventListener("click", () => run(base64Decode));
+</script>

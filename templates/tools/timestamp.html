@@ -1,0 +1,68 @@
+<div class="tool-page">
+  <h1>Timestamp Converter</h1>
+  <p class="tool-intro">
+    Convert a Unix timestamp to a human-readable date, or a date string back to a
+    Unix timestamp. Everything runs locally in your browser.
+  </p>
+
+  <div class="opts-card">
+    <div class="opts-card-title">Unix timestamp → Date</div>
+    <div class="row-2">
+      <div class="field">
+        <label class="field-label" for="tsInput">Timestamp (seconds)</label>
+        <input type="text" id="tsInput" placeholder="e.g. 1704067200" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="tsOutput">Date (ISO 8601)</label>
+        <input type="text" id="tsOutput" readonly />
+      </div>
+    </div>
+    <div class="tool-actions">
+      <button id="tsToDateBtn" class="submit-btn">Convert</button>
+    </div>
+  </div>
+
+  <div class="opts-card">
+    <div class="opts-card-title">Date → Unix timestamp</div>
+    <div class="row-2">
+      <div class="field">
+        <label class="field-label" for="dateInput">Date <span class="tip" data-tip="Any format Date.parse understands, e.g. 2024-01-01 or 2024-01-01T00:00:00Z">?</span></label>
+        <input type="text" id="dateInput" placeholder="e.g. 2024-01-01" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="dateOutput">Timestamp (seconds)</label>
+        <input type="text" id="dateOutput" readonly />
+      </div>
+    </div>
+    <div class="tool-actions">
+      <button id="dateToTsBtn" class="submit-btn">Convert</button>
+    </div>
+  </div>
+
+  <div id="tsError" class="result-inner error hidden"></div>
+</div>
+
+<script type="module">
+  import { timestampToDate, dateToTimestamp } from "./logic.mjs";
+
+  const errBox = document.getElementById("tsError");
+
+  function showError(message) {
+    errBox.textContent = `Error: ${message}`;
+    errBox.classList.remove("hidden");
+  }
+
+  document.getElementById("tsToDateBtn").addEventListener("click", () => {
+    const { output, error } = timestampToDate(document.getElementById("tsInput").value);
+    if (error) { showError(error); document.getElementById("tsOutput").value = ""; return; }
+    errBox.classList.add("hidden");
+    document.getElementById("tsOutput").value = output;
+  });
+
+  document.getElementById("dateToTsBtn").addEventListener("click", () => {
+    const { output, error } = dateToTimestamp(document.getElementById("dateInput").value);
+    if (error) { showError(error); document.getElementById("dateOutput").value = ""; return; }
+    errBox.classList.add("hidden");
+    document.getElementById("dateOutput").value = output;
+  });
+</script>
