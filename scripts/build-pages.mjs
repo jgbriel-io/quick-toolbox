@@ -12,6 +12,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
 const OUT_DIR = join(ROOT, "public", "tools");
 const HOME_PATH = join(ROOT, "public", "index.html");
+const SITE_URL = process.env.SITE_URL || "https://quicktoolbox.online";
 
 // páginas estáticas fora do catálogo de ferramentas — não entram no nav/home,
 // só linkadas manualmente de onde fizer sentido (ex: privacy no footer)
@@ -71,6 +72,18 @@ ${cards}
   </p>
 ${sections}
 </div>`;
+}
+
+function buildSitemap(catalog) {
+  const urls = [
+    "/",
+    ...staticPages.map((p) => `/${p.slug}/`),
+    ...catalog.map((t) => `/tools/${t.slug}/`),
+  ];
+  const entries = urls
+    .map((path) => `  <url>\n    <loc>${SITE_URL}${path}</loc>\n  </url>`)
+    .join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
 }
 
 async function fileExists(path) {
@@ -138,6 +151,8 @@ export async function buildPages() {
       await copyFile(logicSrc, join(outDir, "logic.mjs"));
     }
   }
+
+  await writeFile(join(ROOT, "public", "sitemap.xml"), buildSitemap(tools), "utf8");
 
   return tools.length;
 }

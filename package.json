@@ -9,6 +9,7 @@
   "scripts": {
     "start": "node server.mjs",
     "build:pages": "node scripts/build-pages.mjs",
+    "check:meta": "node scripts/check-duplicate-meta.mjs",
     "compress": "node index.mjs compress",
     "blur": "node index.mjs blur",
     "report": "node index.mjs report",
