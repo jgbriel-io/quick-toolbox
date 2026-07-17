@@ -1,0 +1,65 @@
+<div class="tool-page">
+  <h1>Image Resizer</h1>
+  <p class="tool-intro">
+    Resize up to 5 images at once to an exact width and height. Choose how the image
+    should fit the target box: scale within bounds, crop to fill, letterbox, or stretch —
+    the same fit modes sharp uses under the hood, exposed as a simple dropdown.
+  </p>
+
+  <div class="drop-zone" id="dropZone" role="button" tabindex="0" aria-label="Upload images">
+    <span class="drop-icon">↑</span>
+    <div class="drop-main">Drag &amp; drop or <strong>click to select</strong></div>
+    <div class="drop-hint" id="dropHint">Up to 5 images — PNG, JPG, WebP, AVIF</div>
+    <input type="file" id="fileInput" accept="image/*" style="display:none" />
+  </div>
+
+  <div class="opts-card">
+    <div class="opts-card-title">Options</div>
+    <div class="row">
+      <div class="field">
+        <label class="field-label" for="resizeWidth">Width (px)</label>
+        <input type="number" id="resizeWidth" placeholder="e.g. 800" min="1" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="resizeHeight">Height (px)</label>
+        <input type="number" id="resizeHeight" placeholder="e.g. 600" min="1" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="resizeFit">Fit <span class="tip" data-tip="inside: fit within bounds. cover: crop to fill. contain: letterbox. fill: stretch.">?</span></label>
+        <select id="resizeFit">
+          <option value="inside">inside</option>
+          <option value="cover">cover (crop)</option>
+          <option value="contain">contain</option>
+          <option value="fill">fill</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <button class="submit-btn" id="submitBtn" disabled>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    Process
+  </button>
+
+  <div id="result">
+    <div class="result-inner" id="resultInner"></div>
+    <img id="preview" alt="preview" />
+  </div>
+</div>
+
+<script type="module">
+  import { createUploadWidget } from "/shared/upload-widget.mjs";
+
+  createUploadWidget({
+    endpoint: "/resize",
+    fileField: "images",
+    accept: "image/*",
+    multiple: true,
+    max: 5,
+    fields: [
+      { id: "resizeWidth", name: "width" },
+      { id: "resizeHeight", name: "height" },
+      { id: "resizeFit", name: "fit" },
+    ],
+  });
+</script>

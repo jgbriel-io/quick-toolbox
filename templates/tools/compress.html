@@ -1,0 +1,66 @@
+<div class="tool-page">
+  <h1>Image Compressor</h1>
+  <p class="tool-intro">
+    Convert PNG or JPG images to WebP or AVIF and shrink file size by up to 85% with
+    minimal visible quality loss. Upload up to 5 images at once — pick a target quality,
+    a max width to downscale oversized images, or turn on lossless mode when you need
+    pixel-perfect output for screenshots, logos, or text-heavy graphics.
+  </p>
+
+  <div class="drop-zone" id="dropZone" role="button" tabindex="0" aria-label="Upload images">
+    <span class="drop-icon">↑</span>
+    <div class="drop-main">Drag &amp; drop or <strong>click to select</strong></div>
+    <div class="drop-hint" id="dropHint">Up to 5 images — PNG, JPG, WebP, AVIF</div>
+    <input type="file" id="fileInput" accept="image/*" style="display:none" />
+  </div>
+
+  <div class="opts-card">
+    <div class="opts-card-title">Options</div>
+    <div class="row">
+      <div class="field">
+        <label class="field-label" for="format">Format</label>
+        <select id="format"><option value="webp">WebP</option><option value="avif">AVIF</option></select>
+      </div>
+      <div class="field">
+        <label class="field-label" for="quality">Quality <span class="tip" data-tip="1–100. Ignored when lossless is on.">?</span></label>
+        <input type="number" id="quality" value="82" min="1" max="100" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="compressWidth">Max width <span class="tip" data-tip="Larger images are scaled down. Smaller ones are untouched.">?</span></label>
+        <input type="number" id="compressWidth" value="1920" min="1" />
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label" for="lossless">Lossless <span class="tip" data-tip="Preserves full quality. Larger file size. Best for text, logos, screenshots.">?</span></label>
+      <select id="lossless"><option value="false">Off — use quality setting</option><option value="true">On — preserve full quality</option></select>
+    </div>
+  </div>
+
+  <button class="submit-btn" id="submitBtn" disabled>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    Process
+  </button>
+
+  <div id="result">
+    <div class="result-inner" id="resultInner"></div>
+    <img id="preview" alt="preview" />
+  </div>
+</div>
+
+<script type="module">
+  import { createUploadWidget } from "/shared/upload-widget.mjs";
+
+  createUploadWidget({
+    endpoint: "/compress",
+    fileField: "images",
+    accept: "image/*",
+    multiple: true,
+    max: 5,
+    fields: [
+      { id: "format", name: "format" },
+      { id: "quality", name: "quality" },
+      { id: "compressWidth", name: "width" },
+      { id: "lossless", name: "lossless" },
+    ],
+  });
+</script>

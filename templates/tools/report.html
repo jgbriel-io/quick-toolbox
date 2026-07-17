@@ -1,0 +1,42 @@
+<div class="tool-page">
+  <h1>Image Report</h1>
+  <p class="tool-intro">
+    Analyze an image and get its file size, dimensions, format, and an estimated
+    file size if converted to WebP — useful for spotting oversized assets before
+    they ship to production.
+  </p>
+
+  <div class="drop-zone" id="dropZone" role="button" tabindex="0" aria-label="Upload image">
+    <span class="drop-icon">↑</span>
+    <div class="drop-main">Drag &amp; drop or <strong>click to select</strong></div>
+    <div class="drop-hint" id="dropHint">PNG, JPG, WebP, AVIF</div>
+    <input type="file" id="fileInput" accept="image/*" style="display:none" />
+  </div>
+
+  <button class="submit-btn" id="submitBtn" disabled>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    Process
+  </button>
+
+  <div id="result">
+    <div class="result-inner" id="resultInner"></div>
+    <img id="preview" alt="preview" />
+  </div>
+</div>
+
+<script type="module">
+  import { createUploadWidget } from "/shared/upload-widget.mjs";
+
+  createUploadWidget({
+    endpoint: "/report",
+    fileField: "images",
+    accept: "image/*",
+    multiple: false,
+    max: 1,
+    renderJson: (json) => {
+      const { filename, size, width, height, format, estimatedWebp } = json;
+      const saved = (((size - estimatedWebp) / size) * 100).toFixed(0);
+      return `<strong>${filename}</strong><br>${(size / 1e3).toFixed(0)} KB · ${width}×${height} · ${format.toUpperCase()}<br>WebP estimate: ~${(estimatedWebp / 1e3).toFixed(0)} KB <span style="color:var(--green)">(-${saved}%)</span>`;
+    },
+  });
+</script>

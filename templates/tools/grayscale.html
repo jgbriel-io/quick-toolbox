@@ -1,0 +1,36 @@
+<div class="tool-page">
+  <h1>Image to Grayscale</h1>
+  <p class="tool-intro">
+    Convert up to 5 color images to black &amp; white in one click. No options to
+    configure — drop your files in and download the desaturated result.
+  </p>
+
+  <div class="drop-zone" id="dropZone" role="button" tabindex="0" aria-label="Upload images">
+    <span class="drop-icon">↑</span>
+    <div class="drop-main">Drag &amp; drop or <strong>click to select</strong></div>
+    <div class="drop-hint" id="dropHint">Up to 5 images — PNG, JPG, WebP, AVIF</div>
+    <input type="file" id="fileInput" accept="image/*" style="display:none" />
+  </div>
+
+  <button class="submit-btn" id="submitBtn" disabled>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    Process
+  </button>
+
+  <div id="result">
+    <div class="result-inner" id="resultInner"></div>
+    <img id="preview" alt="preview" />
+  </div>
+</div>
+
+<script type="module">
+  import { createUploadWidget } from "/shared/upload-widget.mjs";
+
+  createUploadWidget({
+    endpoint: "/grayscale",
+    fileField: "images",
+    accept: "image/*",
+    multiple: true,
+    max: 5,
+  });
+</script>
