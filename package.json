@@ -3,6 +3,12 @@
   "version": "1.0.0",
   "description": "QuickToolbox — free online image, PDF and dev tools, plus a standalone CLI for the image/PDF operations",
   "type": "module",
+  "license": "MIT",
+  "author": "jgabriel-io",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jgbriel-io/QuickToolbox.git"
+  },
   "engines": {
     "node": ">=20"
   },

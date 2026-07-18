@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/jgbriel-io/QuickToolbox/actions/workflows/ci.yml/badge.svg)](https://github.com/jgbriel-io/QuickToolbox/actions/workflows/ci.yml)
 
+**Live demo:** [quicktoolbox.onrender.com](https://quicktoolbox.onrender.com)
+
 Free, browser-based image, PDF, and dev tools — no signup, no upload limits beyond
 fair use. The image/PDF operations are also available as a standalone **CLI** for
 local batch processing.
@@ -40,8 +42,29 @@ local batch processing.
 | Regex Tester | Test a regex against sample text, matches highlighted |
 | Markdown Preview | Live Markdown → HTML preview, side by side |
 | URL Encoder/Decoder | Percent-encode/decode URL components |
+| Word Counter | Live word, character, and line counts |
 
-All Dev Tools run 100% in the browser — no file or text is ever sent to the server.
+### 🧪 Generators
+| Tool | Description |
+|------|-------------|
+| CPF Generator | Random CPF with a valid check digit — test data, not a real document |
+| CNPJ Generator | Random CNPJ with a valid check digit — test data, not a real document |
+| CPF/CNPJ Validator | Checks whether a CPF/CNPJ's check digit is valid |
+| Credit Card Generator | Luhn-valid test card number (Visa/Mastercard/Amex) — no real account behind it |
+| Password Generator | Configurable length and character sets |
+| Hash Generator | MD5, SHA-1, SHA-256, SHA-384, or SHA-512 of any text |
+| Lorem Ipsum | Placeholder text generator |
+
+### 🔁 Converters
+| Tool | Description |
+|------|-------------|
+| Unit Converter | Length, weight, temperature |
+| Number Base Converter | Binary/octal/decimal/hex |
+| Case Converter | camelCase/PascalCase/snake_case/kebab-case |
+| Slugify | Text → URL-safe slug |
+
+All Dev Tools, Generators, and Converters run 100% in the browser — no file or text
+is ever sent to the server.
 
 ## Setup
 
