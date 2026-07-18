@@ -1,6 +1,6 @@
 # QuickToolbox
 
-[![CI](https://github.com/jgbriel-io/Image-Pdf-Toolset/actions/workflows/ci.yml/badge.svg)](https://github.com/jgbriel-io/Image-Pdf-Toolset/actions/workflows/ci.yml)
+[![CI](https://github.com/jgbriel-io/QuickToolbox/actions/workflows/ci.yml/badge.svg)](https://github.com/jgbriel-io/QuickToolbox/actions/workflows/ci.yml)
 
 Free, browser-based image, PDF, and dev tools — no signup, no upload limits beyond
 fair use. The image/PDF operations are also available as a standalone **CLI** for
