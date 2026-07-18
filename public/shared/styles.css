@@ -95,11 +95,18 @@ body {
 .tool-intro { color: var(--muted-2); font-size: 0.92rem; line-height: 1.65; max-width: 62ch; margin-bottom: 1.75rem; text-wrap: pretty; }
 
 /* ── Home / catalog landing ── */
-.tool-category { margin-top: 2.5rem; padding-left: 0.9rem; border-left: 2px solid var(--border); }
-.tool-category h2 {
-  font-family: var(--font-display); font-size: 0.8rem; font-weight: 600; color: var(--muted-2);
-  text-transform: uppercase; letter-spacing: 0.09em; margin-bottom: 1rem;
+.home-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; padding-bottom: 0.1rem; }
+.home-tab {
+  background: none; border: none; cursor: pointer; font-family: var(--font-body);
+  color: var(--muted-2); font-size: 0.85rem; font-weight: 500;
+  padding: 0.6rem 0.9rem; border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color 0.15s, border-color 0.15s;
 }
+.home-tab:hover { color: var(--text); }
+.home-tab.active { color: var(--primary); border-color: var(--primary); }
+
+.home-tab-panel { display: none; }
+.home-tab-panel.active { display: block; }
 .tool-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.9rem; }
 .tool-card {
   display: flex; flex-direction: column; gap: 0.35rem;

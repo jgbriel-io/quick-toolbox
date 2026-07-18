@@ -53,8 +53,17 @@ ${links}
 }
 
 function buildHomeContent(catalog) {
-  const sections = [...groupByCategory(catalog).entries()]
-    .map(([category, items]) => {
+  const categories = [...groupByCategory(catalog).entries()];
+
+  const tabs = categories
+    .map(
+      ([category], i) =>
+        `      <button class="home-tab${i === 0 ? " active" : ""}" type="button" role="tab" data-tab="${category}">${category}</button>`
+    )
+    .join("\n");
+
+  const panels = categories
+    .map(([category, items], i) => {
       const cards = items
         .map(
           (t) => `      <a class="tool-card" href="/tools/${t.slug}/" data-category="${category}">
@@ -64,8 +73,7 @@ function buildHomeContent(catalog) {
       </a>`
         )
         .join("\n");
-      return `  <section class="tool-category">
-    <h2>${category}</h2>
+      return `  <section class="home-tab-panel${i === 0 ? " active" : ""}" data-panel="${category}">
     <div class="tool-cards">
 ${cards}
     </div>
@@ -77,10 +85,28 @@ ${cards}
   <h1>QuickToolbox</h1>
   <p class="tool-intro">
     Free, browser-based tools for image editing, PDF manipulation, and everyday dev
-    tasks. No signup, no upload limits beyond fair use — pick a tool below to get started.
+    tasks. No signup, no upload limits beyond fair use — pick a category below to get started.
   </p>
-${sections}
-</div>`;
+
+  <div class="home-tabs" role="tablist">
+${tabs}
+  </div>
+${panels}
+</div>
+
+<script type="module">
+  const tabs = document.querySelectorAll(".home-tab");
+  const panels = document.querySelectorAll(".home-tab-panel");
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      tabs.forEach((t) => t.classList.remove("active"));
+      panels.forEach((p) => p.classList.remove("active"));
+      tab.classList.add("active");
+      document.querySelector(\`.home-tab-panel[data-panel="\${tab.dataset.tab}"]\`).classList.add("active");
+    });
+  });
+</script>`;
 }
 
 function buildSitemap(catalog) {
