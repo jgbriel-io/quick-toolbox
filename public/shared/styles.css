@@ -95,6 +95,7 @@ body {
 .tool-intro { color: var(--muted-2); font-size: 0.92rem; line-height: 1.65; max-width: 62ch; margin-bottom: 1.75rem; text-wrap: pretty; }
 
 /* ── Home / catalog landing ── */
+.home-page { min-height: 100vh; }
 .home-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; padding-bottom: 0.1rem; }
 .home-tab {
   background: none; border: none; cursor: pointer; font-family: var(--font-body);
