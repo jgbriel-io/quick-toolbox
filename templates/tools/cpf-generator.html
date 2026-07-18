@@ -1,0 +1,39 @@
+<div class="tool-page">
+  <h1>CPF Generator</h1>
+  <p class="tool-intro">
+    Generate a random CPF number with a valid check digit, for testing forms and
+    seeding test databases. This is not a real person's document — it's a
+    mathematically valid but entirely synthetic number.
+  </p>
+
+  <div class="opts-card">
+    <div class="opts-card-title">Options</div>
+    <div class="field">
+      <label class="field-label" for="cpfFormat">Format</label>
+      <select id="cpfFormat">
+        <option value="formatted">Formatted (123.456.789-00)</option>
+        <option value="raw">Digits only</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="tool-actions">
+    <button id="generateBtn" class="submit-btn">Generate</button>
+  </div>
+
+  <div class="field">
+    <label class="field-label" for="cpfOutput">Output</label>
+    <input type="text" id="cpfOutput" readonly />
+  </div>
+</div>
+
+<script type="module">
+  import { generateCpf } from "./logic.mjs";
+
+  const formatSelect = document.getElementById("cpfFormat");
+  const output = document.getElementById("cpfOutput");
+
+  document.getElementById("generateBtn").addEventListener("click", () => {
+    output.value = generateCpf({ formatted: formatSelect.value === "formatted" });
+  });
+</script>

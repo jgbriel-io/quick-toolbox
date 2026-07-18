@@ -1,0 +1,83 @@
+<div class="tool-page">
+  <h1>Unit Converter</h1>
+  <p class="tool-intro">
+    Convert between length, weight, and temperature units. Everything runs locally
+    in your browser.
+  </p>
+
+  <div class="opts-card">
+    <div class="opts-card-title">Category</div>
+    <div class="field">
+      <select id="unitCategory">
+        <option value="length">Length</option>
+        <option value="weight">Weight</option>
+        <option value="temperature">Temperature</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="field">
+      <label class="field-label" for="unitValue">Value</label>
+      <input type="number" id="unitValue" value="1" />
+    </div>
+    <div class="field">
+      <label class="field-label" for="unitFrom">From</label>
+      <select id="unitFrom"></select>
+    </div>
+    <div class="field">
+      <label class="field-label" for="unitTo">To</label>
+      <select id="unitTo"></select>
+    </div>
+  </div>
+
+  <div class="tool-actions">
+    <button id="convertBtn" class="submit-btn">Convert</button>
+  </div>
+
+  <div class="field">
+    <label class="field-label" for="unitOutput">Result</label>
+    <input type="text" id="unitOutput" readonly />
+  </div>
+
+  <div id="unitError" class="result-inner error hidden"></div>
+</div>
+
+<script type="module">
+  import { convertUnit } from "./logic.mjs";
+
+  const UNITS = {
+    length: ["mm", "cm", "m", "km", "in", "ft", "yd", "mi"],
+    weight: ["mg", "g", "kg", "oz", "lb"],
+    temperature: ["C", "F", "K"],
+  };
+
+  const category = document.getElementById("unitCategory");
+  const fromSelect = document.getElementById("unitFrom");
+  const toSelect = document.getElementById("unitTo");
+  const value = document.getElementById("unitValue");
+  const output = document.getElementById("unitOutput");
+  const errBox = document.getElementById("unitError");
+
+  function populateUnits() {
+    const units = UNITS[category.value];
+    fromSelect.innerHTML = units.map((u) => `<option value="${u}">${u}</option>`).join("");
+    toSelect.innerHTML = units.map((u) => `<option value="${u}">${u}</option>`).join("");
+    toSelect.selectedIndex = Math.min(1, units.length - 1);
+  }
+
+  category.addEventListener("change", populateUnits);
+  populateUnits();
+
+  document.getElementById("convertBtn").addEventListener("click", () => {
+    const { output: result, error } = convertUnit(value.value, fromSelect.value, toSelect.value, category.value);
+    if (error) {
+      errBox.textContent = `Error: ${error}`;
+      errBox.classList.remove("hidden");
+      output.value = "";
+    } else {
+      errBox.classList.add("hidden");
+      output.value = Number(result.toFixed(6)).toString();
+    }
+  });
+</script>

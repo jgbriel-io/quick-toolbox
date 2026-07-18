@@ -1,0 +1,43 @@
+<div class="tool-page">
+  <h1>Word &amp; Character Counter</h1>
+  <p class="tool-intro">
+    Paste or type text and see word, character, and line counts update live.
+    Runs entirely in your browser.
+  </p>
+
+  <div class="field">
+    <label class="field-label" for="counterInput">Text</label>
+    <textarea id="counterInput" rows="12" placeholder="Type or paste text here"></textarea>
+  </div>
+
+  <div class="row">
+    <div class="field">
+      <label class="field-label">Words</label>
+      <input type="text" id="countWords" readonly value="0" />
+    </div>
+    <div class="field">
+      <label class="field-label">Characters</label>
+      <input type="text" id="countChars" readonly value="0" />
+    </div>
+    <div class="field">
+      <label class="field-label">Lines</label>
+      <input type="text" id="countLines" readonly value="0" />
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import { countText } from "./logic.mjs";
+
+  const input = document.getElementById("counterInput");
+
+  function update() {
+    const { words, characters, lines } = countText(input.value);
+    document.getElementById("countWords").value = words;
+    document.getElementById("countChars").value = characters;
+    document.getElementById("countLines").value = lines;
+  }
+
+  input.addEventListener("input", update);
+  update();
+</script>

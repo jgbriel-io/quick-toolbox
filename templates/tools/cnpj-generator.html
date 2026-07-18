@@ -1,0 +1,39 @@
+<div class="tool-page">
+  <h1>CNPJ Generator</h1>
+  <p class="tool-intro">
+    Generate a random CNPJ number with a valid check digit, for testing forms and
+    seeding test databases. This is not a real company's document — it's a
+    mathematically valid but entirely synthetic number, using branch 0001.
+  </p>
+
+  <div class="opts-card">
+    <div class="opts-card-title">Options</div>
+    <div class="field">
+      <label class="field-label" for="cnpjFormat">Format</label>
+      <select id="cnpjFormat">
+        <option value="formatted">Formatted (12.345.678/0001-00)</option>
+        <option value="raw">Digits only</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="tool-actions">
+    <button id="generateBtn" class="submit-btn">Generate</button>
+  </div>
+
+  <div class="field">
+    <label class="field-label" for="cnpjOutput">Output</label>
+    <input type="text" id="cnpjOutput" readonly />
+  </div>
+</div>
+
+<script type="module">
+  import { generateCnpj } from "./logic.mjs";
+
+  const formatSelect = document.getElementById("cnpjFormat");
+  const output = document.getElementById("cnpjOutput");
+
+  document.getElementById("generateBtn").addEventListener("click", () => {
+    output.value = generateCnpj({ formatted: formatSelect.value === "formatted" });
+  });
+</script>

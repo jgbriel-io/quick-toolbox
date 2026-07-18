@@ -1,0 +1,41 @@
+<div class="tool-page">
+  <h1>Credit Card Generator</h1>
+  <p class="tool-intro">
+    Generate a test credit card number that passes the Luhn checksum — the same
+    approach payment providers like Stripe use for test cards. There is no real
+    account behind it; it cannot be used for an actual purchase.
+  </p>
+
+  <div class="opts-card">
+    <div class="opts-card-title">Options</div>
+    <div class="field">
+      <label class="field-label" for="cardBrand">Brand</label>
+      <select id="cardBrand">
+        <option value="visa">Visa</option>
+        <option value="mastercard">Mastercard</option>
+        <option value="amex">American Express</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="tool-actions">
+    <button id="generateBtn" class="submit-btn">Generate</button>
+  </div>
+
+  <div class="field">
+    <label class="field-label" for="cardOutput">Card number</label>
+    <input type="text" id="cardOutput" readonly />
+  </div>
+</div>
+
+<script type="module">
+  import { generateCard } from "./logic.mjs";
+
+  const brandSelect = document.getElementById("cardBrand");
+  const output = document.getElementById("cardOutput");
+
+  document.getElementById("generateBtn").addEventListener("click", () => {
+    const { number } = generateCard({ brand: brandSelect.value });
+    output.value = number;
+  });
+</script>

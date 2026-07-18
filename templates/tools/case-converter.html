@@ -1,0 +1,46 @@
+<div class="tool-page">
+  <h1>Case Converter</h1>
+  <p class="tool-intro">
+    Convert text between camelCase, PascalCase, snake_case, and kebab-case.
+    Runs entirely in your browser.
+  </p>
+
+  <div class="field">
+    <label class="field-label" for="caseInput">Input</label>
+    <textarea id="caseInput" rows="4" placeholder="hello world"></textarea>
+  </div>
+
+  <div class="opts-card">
+    <div class="opts-card-title">Target case</div>
+    <div class="field">
+      <select id="targetCase">
+        <option value="camel">camelCase</option>
+        <option value="pascal">PascalCase</option>
+        <option value="snake">snake_case</option>
+        <option value="kebab">kebab-case</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="tool-actions">
+    <button id="convertBtn" class="submit-btn">Convert</button>
+  </div>
+
+  <div class="field">
+    <label class="field-label" for="caseOutput">Output</label>
+    <input type="text" id="caseOutput" readonly />
+  </div>
+</div>
+
+<script type="module">
+  import { convertCase } from "./logic.mjs";
+
+  const input = document.getElementById("caseInput");
+  const target = document.getElementById("targetCase");
+  const output = document.getElementById("caseOutput");
+
+  document.getElementById("convertBtn").addEventListener("click", () => {
+    const { output: result } = convertCase(input.value, target.value);
+    output.value = result;
+  });
+</script>

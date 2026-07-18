@@ -1,0 +1,38 @@
+<div class="tool-page">
+  <h1>CPF/CNPJ Validator</h1>
+  <p class="tool-intro">
+    Paste a CPF or CNPJ (formatted or digits only) and check whether its check
+    digit is valid. Detects the document type automatically from length.
+  </p>
+
+  <div class="field">
+    <label class="field-label" for="docInput">CPF or CNPJ</label>
+    <input type="text" id="docInput" placeholder="123.456.789-00 or 12.345.678/0001-00" />
+  </div>
+
+  <div class="tool-actions">
+    <button id="validateBtn" class="submit-btn">Validate</button>
+  </div>
+
+  <div id="docResult" class="result-inner"></div>
+</div>
+
+<script type="module">
+  import { validateDocument } from "./logic.mjs";
+
+  const input = document.getElementById("docInput");
+  const resultBox = document.getElementById("docResult");
+
+  document.getElementById("validateBtn").addEventListener("click", () => {
+    const { type, valid, error } = validateDocument(input.value);
+
+    if (error) {
+      resultBox.className = "result-inner error";
+      resultBox.textContent = `Error: ${error}`;
+      return;
+    }
+
+    resultBox.className = valid ? "result-inner success" : "result-inner error";
+    resultBox.textContent = valid ? `Valid ${type}` : `Invalid ${type} (check digit mismatch)`;
+  });
+</script>

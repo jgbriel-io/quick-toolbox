@@ -1,0 +1,43 @@
+<div class="tool-page">
+  <h1>Lorem Ipsum Generator</h1>
+  <p class="tool-intro">
+    Generate placeholder text for mockups and layouts. Choose how many
+    paragraphs and how many sentences per paragraph.
+  </p>
+
+  <div class="opts-card">
+    <div class="opts-card-title">Options</div>
+    <div class="row-2">
+      <div class="field">
+        <label class="field-label" for="loremParagraphs">Paragraphs</label>
+        <input type="number" id="loremParagraphs" value="3" min="1" max="50" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="loremSentences">Sentences per paragraph</label>
+        <input type="number" id="loremSentences" value="4" min="1" max="20" />
+      </div>
+    </div>
+  </div>
+
+  <div class="tool-actions">
+    <button id="generateBtn" class="submit-btn">Generate</button>
+  </div>
+
+  <div class="field">
+    <label class="field-label" for="loremOutput">Output</label>
+    <textarea id="loremOutput" rows="14" readonly></textarea>
+  </div>
+</div>
+
+<script type="module">
+  import { generateLoremIpsum } from "./logic.mjs";
+
+  const output = document.getElementById("loremOutput");
+
+  document.getElementById("generateBtn").addEventListener("click", () => {
+    output.value = generateLoremIpsum({
+      paragraphs: document.getElementById("loremParagraphs").value,
+      sentencesPerParagraph: document.getElementById("loremSentences").value,
+    });
+  });
+</script>
