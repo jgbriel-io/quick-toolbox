@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "QuickToolbox — free online image, PDF and dev tools, plus a standalone CLI for the image/PDF operations",
   "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
   "bin": {
     "quicktoolbox": "./index.mjs"
   },
