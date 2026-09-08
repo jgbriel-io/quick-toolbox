@@ -181,7 +181,7 @@ package.json
 - **`__dirname` via `import.meta.url`** — não existe em ESM nativo
 - **Erros descritivos** — incluir nome do arquivo e operação no message
 - **Validar input** — checar mimetype/extensão antes de processar
-- **Comentários em português** — explicar o porquê, não o quê
+- **Zero comentário inline** — porquê vai pro commit body, nunca inline
 
 ### ❌ Nunca Faça
 
@@ -250,10 +250,7 @@ sem necessidade de triagem adicional.
 
 ### Comentários
 
-- Sempre em português
-- Explicar o porquê, não o quê
-- Apenas em lógica complexa
-- Evitar comentários óbvios
+- Zero comentário inline — porquê vai pro commit body, nunca inline
 
 ### Mapeamento de Intenções
 
